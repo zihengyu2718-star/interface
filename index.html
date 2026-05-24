@@ -2,20 +2,221 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Z’s Games Menu</title>
+<title>StudentVUE</title>
+<link rel="icon" href="https://ca-egusd-psv.edupoint.com/favicon.ico">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
 <style>
 body {
   font-family: Arial, sans-serif;
   background-color: #cce7ff;
   margin: 0;
-  padding: 30px 20px;
+  padding: 0;
+  overflow-y: scroll;
 }
+
+#hamburger {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  z-index: 30;
+  transition: 0.25s;
+}
+
+#hamburger .line {
+  width: 24px;
+  height: 3px;
+  background: #0066ff;
+  border-radius: 4px;
+}
+
+#hamburger.in-game {
+  background: #66b3ff;
+  border-radius: 50%;
+  border: 2px solid #3399ff;
+  box-shadow: 0 0 8px #3399ff;
+}
+
+#sideMenu {
+  position: fixed;
+  top: 0;
+  right: -320px;
+  width: 260px;
+  height: 100vh;
+  background: #99ccff;
+  border-left: 3px solid #3399ff;
+  padding: 20px;
+  transition: 0.3s;
+  z-index: 40;
+  font-family: 'Press Start 2P', cursive;
+  overflow-y: auto;
+}
+
+#sideMenu.open {
+  right: 0;
+  box-shadow: -3px 0 10px #3399ff;
+}
+
+#sideClose {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.menuBtn {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  background: #cce7ff;
+  border: 2px solid #3399ff;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: 'Press Start 2P', cursive;
+  transition: 0.2s;
+}
+
+.menuBtn:hover {
+  background: #66b3ff;
+}
+
+.modeSelect {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#currentMode {
+  margin-top: 5px;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 15px;
+  background: #99ccff;
+  border-bottom: 3px solid #3399ff;
+  box-shadow: 0 0 8px #66b3ff;
+}
+
+#panicBtn {
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 2px solid #3399ff;
+  background: #cce7ff;
+  font-family: 'Press Start 2P', cursive;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#panicBtn:hover {
+  background: #66b3ff;
+}
+
+.mode-btn {
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 2px solid #3399ff;
+  background: #cce7ff;
+  font-family: 'Press Start 2P', cursive;
+  cursor: pointer;
+  transition: 0.2s;
+  position: relative;
+  z-index: 1;
+}
+
+.mode-btn.active {
+  background: #66b3ff;
+}
+
+.mode-btn.active::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 14px;
+  background: linear-gradient(45deg, #00bfff, #0066ff, #00ffff);
+  background-size: 300%;
+  filter: blur(5px);
+  animation: glow 10s linear infinite;
+  z-index: -1;
+}
+
+@keyframes glow {
+  0% { background-position: 0 0; }
+  50% { background-position: 300% 0; }
+  100% { background-position: 0 0; }
+}
+
+#modeOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+#modeBox {
+  background: #cce7ff;
+  border: 2px solid #3399ff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 0 10px #3399ff;
+  font-family: 'Press Start 2P', cursive;
+  text-align: center;
+  min-width: 260px;
+}
+
+#loadingScreen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #cce7ff;
+  z-index: 60;
+  font-family: 'Press Start 2P', cursive;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+#loadingSpinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #3399ff;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+#loadingText {
+  font-size: 12px;
+}
+
 .search-container {
   display: flex;
   justify-content: center;
-  margin-bottom: 20px;
+  margin: 20px;
 }
+
 .search-input {
   width: 100%;
   max-width: 1200px;
@@ -28,15 +229,19 @@ body {
   box-sizing: border-box;
   font-family: 'Press Start 2P', cursive;
 }
+
 .container {
   max-width: 1200px;
   margin: auto;
+  padding: 20px;
 }
+
 .grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 15px;
 }
+
 .box {
   background-color: #99ccff;
   border-radius: 8px;
@@ -52,6 +257,7 @@ body {
   box-shadow: 0 0 6px #66b3ff;
   cursor: pointer;
 }
+
 .box img {
   width: 100%;
   aspect-ratio: 1 / 1;
@@ -59,6 +265,7 @@ body {
   border-bottom: 2px solid #3399ff;
   box-shadow: 0 2px 6px #66b3ff inset;
 }
+
 .box span {
   width: 100%;
   padding: 8px 5px;
@@ -66,75 +273,356 @@ body {
   box-sizing: border-box;
   display: block;
   font-family: 'Press Start 2P', cursive;
-  font-weight: normal;
 }
+
 .box:hover {
   background-color: #66b3ff;
   transform: scale(1.03);
   box-shadow: 0 0 10px #3399ff;
 }
+
+#siteFrame {
+  width: 100%;
+  height: 100vh;
+  border: none;
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: black;
+  z-index: 20;
+}
+
+#exitBtn {
+  position: fixed;
+  top: 15px;
+  right: 70px;
+  width: 48px;
+  height: 48px;
+  background: #66b3ff;
+  border-radius: 50%;
+  border: 2px solid #3399ff;
+  box-shadow: 0 0 8px #3399ff;
+  cursor: pointer;
+  z-index: 25;
+  display: none;
+  overflow: hidden;
+  transition: width 0.25s, border-radius 0.25s;
+}
+
+#exitBtn .x {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 18px;
+  font-family: 'Press Start 2P', cursive;
+  transition: left 0.25s;
+}
+
+#exitBtn .label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  text-align: center;
+  font-size: 10px;
+  font-family: 'Press Start 2P', cursive;
+  opacity: 0;
+  transition: opacity 0.25s;
+  white-space: nowrap;
+}
+
+#exitBtn:hover {
+  width: 150px;
+  border-radius: 50px;
+}
+
+#exitBtn:hover .x {
+  left: 25px;
+}
+
+#exitBtn:hover .label {
+  opacity: 1;
+  left: 95px;
+}
 </style>
 </head>
+
 <body>
-<div class="search-container">
-<input type="text" id="searchBar" class="search-input" placeholder="Search..." onkeyup="filterGames()">
-</div>
-<div class="container">
-<div class="grid" id="gameGrid"></div>
+
+<div id="loadingScreen">
+  <div id="loadingSpinner"></div>
+  <div id="loadingText">Loading .</div>
 </div>
 
+<div id="modeOverlay">
+  <div id="modeBox">
+    <h3>Game Loading Options</h3>
+    <div class="modeSelect">
+      <div id="ovSite" class="mode-btn active">Load in Site</div>
+      <div id="ovBlank" class="mode-btn">about:blank</div>
+    </div>
+    <button id="modeOk" class="menuBtn">OK</button>
+  </div>
+</div>
+
+<div id="mainContent" style="display:none;">
+
+  <div id="hamburger">
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+  </div>
+
+  <div id="sideMenu">
+    <div id="sideClose">X</div>
+    <h2>Menu</h2>
+
+    <button class="menuBtn" id="goHome">Home</button>
+    <button class="menuBtn" id="goProxies">Proxies</button>
+
+    <h3>Load Options</h3>
+    <div id="currentMode">Current: site</div>
+
+    <div class="modeSelect">
+      <div id="optSite" class="mode-btn active">Load in Site</div>
+      <div id="optBlank" class="mode-btn">about:blank</div>
+    </div>
+  </div>
+
+  <div class="topbar">
+    <button id="panicBtn">PANIC 🚨</button>
+  </div>
+
+  <div class="search-container">
+    <input type="text" id="searchBar" class="search-input" placeholder="Search..." onkeyup="filterGames()">
+  </div>
+
+  <div class="container">
+    <div class="grid" id="gameGrid"></div>
+  </div>
+
+  <iframe id="siteFrame"></iframe>
+
+  <div id="exitBtn">
+    <span class="x">X</span>
+    <span class="label">  Exit Game</span>
+  </div>
+
+</div>
+
+</body>
+</html>
 <script>
-var games = [
+let mode = "site";
+
+const frame = document.getElementById("siteFrame");
+const exitBtn = document.getElementById("exitBtn");
+
+const hamburger = document.getElementById("hamburger");
+const sideMenu = document.getElementById("sideMenu");
+const sideClose = document.getElementById("sideClose");
+
+const panicBtn = document.getElementById("panicBtn");
+const modeOverlay = document.getElementById("modeOverlay");
+const mainContent = document.getElementById("mainContent");
+const ovSite = document.getElementById("ovSite");
+const ovBlank = document.getElementById("ovBlank");
+const modeOk = document.getElementById("modeOk");
+
+const optSite = document.getElementById("optSite");
+const optBlank = document.getElementById("optBlank");
+const currentModeLabel = document.getElementById("currentMode");
+
+const loadingScreen = document.getElementById("loadingScreen");
+const loadingText = document.getElementById("loadingText");
+
+const games = [
   { name: "1v1.lol", link: "https://cdn.jsdelivr.net/gh/zihengyu2718-star/ZsGxmes@main/1v1lol.html", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4zhscvQVY7Wi8ivdmBGFnabmlNL1He7yZ0VC5bowkng&s=10" },
   { name: "3Dash", link: "https://cdn.jsdelivr.net/gh/zihengyu2718-star/ZsGxmes@main/3Dash2.html", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6BU9LEdgDeR8hH_IChO08YdJKCTxSDdN_Yy50Wtkd_w&s=10" },
   { name: "A Small World Cup", link: "https://cdn.jsdelivr.net/gh/zihengyu2718-star/ZsGxmes@main/ANWC.html", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQW7B5kaIVeQz11C4ueHW2hC2pfi9tImNDo0VHAlj5Mng&s=10" },
   { name: "Drive Mad", link: "https://cdn.jsdelivr.net/gh/zihengyu2718-star/ZsGxmes@main/DriveMad.html", img: "https://play-lh.googleusercontent.com/V_egAxch0phxs10H_Z1QpWRrsH4phd8egT_5ZjYlFbXzXvwpUGpmJMn2h6HgbGkSlZSM" },
-  { name: "Escape Road", link: "https://cdn.jsdelivr.net/gh/zihengyu2718-star/ZsGxmes@main/EscpRd.html", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQryiG-bfqYJapr5mTFfHKfW08nX6Cu9Cq1gUEvb_hlyQ&s=10" }
+  { name: "Escape Road", link: "https://cdn.jsdelivr.net/gh/zihengyu2718-star/ZsGxmes@main/EscpRd.html", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQryiG-bfqYJapr5mTFfHKfW08nX6Cu9Cq1gUEvb_hlyQ&s=10" },
+  { name: "My Website", link: "https://example.com", img: "https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png" }
 ];
 
-var grid = document.getElementById("gameGrid");
-var tabTitle = "Elk Grove Unified";
-var tabFavicon = "https://login.classlink.com/favicon.ico";
+const grid = document.getElementById("gameGrid");
 
-if (!localStorage.getItem('gameSaves')) localStorage.setItem('gameSaves', '{}');
-var gameSaves = JSON.parse(localStorage.getItem('gameSaves'));
+panicBtn.onclick = () => {
+  window.open("https://classroom.google.com", "_blank");
+};
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "0" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+    window.open("https://classroom.google.com", "_blank");
+  }
+});
+
+hamburger.onclick = () => {
+  sideMenu.classList.toggle("open");
+};
+
+sideClose.onclick = () => {
+  sideMenu.classList.remove("open");
+};
+
+document.getElementById("goHome").onclick = () => {
+  sideMenu.classList.remove("open");
+  frame.style.display = "none";
+  exitBtn.style.display = "none";
+  hamburger.classList.remove("in-game");
+  document.body.style.overflow = "auto";
+  document.querySelector(".topbar").style.display = "flex";
+  document.querySelector(".search-container").style.display = "flex";
+  document.querySelector(".container").style.display = "block";
+};
+
+document.getElementById("goProxies").onclick = () => {
+  sideMenu.classList.remove("open");
+  document.querySelector(".topbar").style.display = "flex";
+  document.querySelector(".search-container").style.display = "flex";
+  document.querySelector(".container").style.display = "block";
+};
+
+ovSite.onclick = () => {
+  mode = "site";
+  ovSite.classList.add("active");
+  ovBlank.classList.remove("active");
+};
+
+ovBlank.onclick = () => {
+  mode = "blank";
+  ovBlank.classList.add("active");
+  ovSite.classList.remove("active");
+};
+
+function startLoadingSequence() {
+  modeOverlay.style.display = "none";
+  loadingScreen.style.display = "flex";
+
+  let dots = 1;
+  loadingText.textContent = "Loading .";
+
+  const interval = setInterval(() => {
+    dots = dots === 3 ? 1 : dots + 1;
+    loadingText.textContent = "Loading " + ".".repeat(dots);
+  }, 500);
+
+  setTimeout(() => {
+    clearInterval(interval);
+    loadingScreen.style.display = "none";
+    mainContent.style.display = "block";
+  }, 3000);
+}
+
+modeOk.onclick = () => {
+  if (mode === "site") {
+    optSite.classList.add("active");
+    optBlank.classList.remove("active");
+    currentModeLabel.textContent = "Current: site";
+  } else {
+    optBlank.classList.add("active");
+    optSite.classList.remove("active");
+    currentModeLabel.textContent = "Current: about:blank";
+  }
+  startLoadingSequence();
+};
+
+optSite.onclick = () => {
+  mode = "site";
+  optSite.classList.add("active");
+  optBlank.classList.remove("active");
+  currentModeLabel.textContent = "Current: site";
+};
+
+optBlank.onclick = () => {
+  mode = "blank";
+  optBlank.classList.add("active");
+  optSite.classList.remove("active");
+  currentModeLabel.textContent = "Current: about:blank";
+};
+
+exitBtn.onclick = () => {
+  frame.style.display = "none";
+  exitBtn.style.display = "none";
+  hamburger.classList.remove("in-game");
+  document.body.style.overflow = "auto";
+  document.querySelector(".topbar").style.display = "flex";
+  document.querySelector(".search-container").style.display = "flex";
+  document.querySelector(".container").style.display = "block";
+};
 
 function renderGames(list) {
   grid.innerHTML = "";
-  list.forEach(function(game){
-    var box = document.createElement("div");
+  list.forEach(game => {
+    const box = document.createElement("div");
     box.className = "box";
-    var img = document.createElement("img");
+
+    const img = document.createElement("img");
     img.src = game.img;
-    var label = document.createElement("span");
+
+    const label = document.createElement("span");
     label.textContent = game.name;
+
     box.appendChild(img);
     box.appendChild(label);
-    box.addEventListener("click", function(){
-      var newTab = window.open("about:blank", "_blank");
-      fetch(game.link).then(function(res){return res.text();}).then(function(code){
-        newTab.document.write(
-          "<!DOCTYPE html><html><head>" +
-          "<title>" + tabTitle + "</title>" +
-          "<link rel='icon' href='" + tabFavicon + "' type='image/x-icon'>" +
-          "<style>body,html{margin:0;padding:0;overflow:hidden;height:100%}</style>" +
-          "</head><body>" + code + "</body></html>"
-        );
-        newTab.document.close();
-      });
-      if (!gameSaves[game.name]) gameSaves[game.name] = {};
-      localStorage.setItem('gameSaves', JSON.stringify(gameSaves));
-    });
+
+    box.onclick = () => {
+      sideMenu.classList.remove("open");
+
+      if (mode === "site") {
+        frame.style.display = "block";
+        exitBtn.style.display = "block";
+        hamburger.classList.add("in-game");
+        document.body.style.overflow = "hidden";
+        document.querySelector(".topbar").style.display = "none";
+        document.querySelector(".search-container").style.display = "none";
+        document.querySelector(".container").style.display = "none";
+
+        if (!game.link.includes("jsdelivr")) {
+          frame.src = game.link;
+          return;
+        }
+
+        fetch(game.link)
+          .then(r => r.text())
+          .then(code => {
+            const blob = new Blob([code], { type: "text/html" });
+            frame.src = URL.createObjectURL(blob);
+          });
+
+        return;
+      }
+
+      if (mode === "blank") {
+        const newTab = window.open("about:blank", "_blank");
+
+        fetch(game.link)
+          .then(r => r.text())
+          .then(code => {
+            newTab.document.open();
+            newTab.document.write(
+              "<!DOCTYPE html><html><head><title>" +
+              game.name +
+              "</title></head><body>" +
+              code +
+              "</body></html>"
+            );
+            newTab.document.close();
+          });
+      }
+    };
+
     grid.appendChild(box);
   });
 }
 
 function filterGames() {
-  var input = document.getElementById("searchBar").value.toLowerCase();
-  renderGames(games.filter(function(g){ return g.name.toLowerCase().includes(input); }));
+  const input = document.getElementById("searchBar").value.toLowerCase();
+  renderGames(games.filter(g => g.name.toLowerCase().includes(input)));
 }
 
 renderGames(games);
 </script>
-</body>
-</html>
